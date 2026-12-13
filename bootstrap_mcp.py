@@ -32,11 +32,21 @@ def _ensure_venv() -> Path:
 
     VENV_DIR.parent.mkdir(parents=True, exist_ok=True)
     if not py.is_file():
-        subprocess.run([sys.executable, "-m", "venv", str(VENV_DIR)], check=True)
+        subprocess.run(
+            [sys.executable, "-m", "venv", str(VENV_DIR)],
+            stdout=sys.stderr,
+            stderr=sys.stderr,
+            check=True,
+        )
 
-    pip_cmd = [str(py), "-m", "pip", "install", "--no-cache-dir", "--upgrade", "pip", "mcp>=1.2.0", "pillow>=10.0.0"]
-    subprocess.run(pip_cmd, check=True)
-    subprocess.run([str(py), "-m", "pip", "install", "--no-cache-dir", "--no-deps", "-e", str(REPO_ROOT)], check=True)
+    pip_cmd = [str(py), "-m", "pip", "install", "--quiet", "--no-cache-dir", "--upgrade", "pip", "mcp>=1.2.0", "pillow>=10.0.0"]
+    subprocess.run(pip_cmd, stdout=sys.stderr, stderr=sys.stderr, check=True)
+    subprocess.run(
+        [str(py), "-m", "pip", "install", "--quiet", "--no-cache-dir", "--no-deps", "-e", str(REPO_ROOT)],
+        stdout=sys.stderr,
+        stderr=sys.stderr,
+        check=True,
+    )
     marker.write_text("ok\n", encoding="utf-8")
     return py
 
