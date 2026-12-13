@@ -1,3 +1,5 @@
+<!-- mcp-name: io.github.RIAEvangelist/roshi-ftr-mcp -->
+
 <p align="center">
   <img src="assets/roshi-ftr-mcp-header.png" alt="Roshi's FTR MCP — For The Record Courtroom Audio Player, Splitter &amp; Transcript Studio" width="100%">
 </p>
