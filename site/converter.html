@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Converter &amp; Splitter — Roshi's FTR MCP</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <nav class="nav">
+    <a class="nav-brand" href="index.html"><img src="assets/logo.png" alt="Logo"><span>Roshi's FTR MCP</span></a>
+    <div class="nav-links">
+      <a href="index.html">Overview</a><a href="player.html">FTR Player Studio</a><a href="converter.html">Converter &amp; Split</a>
+      <a href="transcription.html">Transcription</a><a href="tools.html">Tools &amp; CLI</a><a href="privacy.html">Privacy &amp; Hosting</a>
+    </div>
+  </nav>
+  <main class="container">
+    <h1>Native FTR Converter &amp; Multi-Channel Splitter</h1>
+    <p>Powered by FFmpeg 8.1+'s native <code>ftr</code> (FTR Voice, codec tag <code>0x4180</code>) decoder and Roshi's pure-Python RIFF header parser (<code>TUTC</code>, <code>TLOC</code>, <code>USER</code>, <code>FILE</code>, <code>UDAT</code>, <code>FTRA</code>).</p>
+    <table>
+      <thead><tr><th>Capability</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td>Supported Sources</td><td>Single <code>.trm</code> files, sequential 5-minute <code>.trm</code> segment folders, plus <code>.wav</code>/<code>.mp3</code>/<code>.m4a</code>/<code>.asf</code>/<code>.wma</code></td></tr>
+        <tr><td>Discrete Channel Detection</td><td>Measures per-channel RMS dB activity across all 1–8+ mics so silent/unplugged jacks can be skipped or preserved</td></tr>
+        <tr><td>Export Formats</td><td><code>wav</code> (PCM), <code>mp3</code>, <code>m4a</code> (AAC), <code>flac</code>, <code>ogg</code> (Opus), <code>aac</code> — isolated stems + unified stereo/mono mixdown</td></tr>
+        <tr><td>Time Slicing</td><td>Filter by elapsed offsets (<code>00:05:12</code>) or courtroom wall clock (<code>14:15:00</code>) across segment boundaries</td></tr>
+        <tr><td>DRM / Access Controls</td><td>Honest detection of encrypted/DRM-locked <code>.trm</code> or Justice Cloud-only files; never bypasses DRM</td></tr>
+      </tbody>
+    </table>
+    <pre><code>python bootstrap_mcp.py --cli convert "D:\CourtHearings\Department99" --format wav --separate-channels
+python bootstrap_mcp.py --cli convert "D:\CourtHearings\Department99" --format mp3 --start 14:15:00 --end 14:22:00</code></pre>
+  </main>
+  <footer class="footer">Roshi's FTR MCP • Native FTR Converter &amp; Stem Splitter</footer>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "roshi-ftr-mcp-marketplace",
+  "interface": {
+    "displayName": "Roshi's FTR MCP"
+  },
+  "plugins": [
+    {
+      "name": "roshi-ftr-mcp",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

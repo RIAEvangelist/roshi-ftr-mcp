@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.RIAEvangelist/roshi-ftr-mcp",
+  "description": "Native For The Record (.trm) Multi-Channel Courtroom Audio Player, Stem Splitter, Converter & SHA-256 Vault.",
+  "repository": {
+    "url": "https://github.com/RIAEvangelist/roshi-ftr-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "roshi-ftr-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

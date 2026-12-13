@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FTR Player Studio — Roshi's FTR MCP</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <nav class="nav">
+    <a class="nav-brand" href="index.html"><img src="assets/logo.png" alt="Logo"><span>Roshi's FTR MCP</span></a>
+    <div class="nav-links">
+      <a href="index.html">Overview</a><a href="player.html">FTR Player Studio</a><a href="converter.html">Converter &amp; Split</a>
+      <a href="transcription.html">Transcription</a><a href="tools.html">Tools &amp; CLI</a><a href="privacy.html">Privacy &amp; Hosting</a>
+    </div>
+  </nav>
+  <main class="container">
+    <h1>Interactive FTR Player Studio</h1>
+    <p>Served locally at <code>https://roshi.ftr.local/</code> and installable as a native chromeless desktop app via <code>open_dashboard()</code>.</p>
+    <div class="card-grid">
+      <div class="card"><h3>Multi-Channel Web Audio Mixer</h3><p>Independent <strong>Solo (S)</strong>, <strong>Mute (M)</strong>, <strong>Gain (0–200%)</strong>, Stereo Spatial Pan vs Mono, live VU meters, and shortcuts <code>Ctrl+1..8</code> / <code>Ctrl+0</code> across all active courtroom mics.</p></div>
+      <div class="card"><h3>Courtroom Clocks &amp; Markers</h3><p>Displays synchronized <strong>Courtroom Wall-Clock (<code>TLOC</code>/<code>TUTC</code>)</strong> and elapsed time alongside dashed session-break ticks between 5-minute chunks and clerk log-note markers.</p></div>
+      <div class="card"><h3>Proofreading &amp; Clip Extraction</h3><p>Pitch-compensated <code>0.5x–2.0x</code> playback, Backspace-on-Pause (-2s rewind), In/Out waveform handles, and instant single-channel or mixed MP3/WAV/M4A exports.</p></div>
+      <div class="card"><h3>Flexible Sanctuary Layout</h3><p>Drag left/right splitters, collapse/restore Explorer or Mixer panels, toggle Compact monitor bar, Theater Mode (<code>T</code>), or Immersive Fullscreen (<code>F</code>).</p></div>
+    </div>
+  </main>
+  <footer class="footer">Roshi's FTR MCP • Interactive FTR Studio</footer>
+</body>
+</html>

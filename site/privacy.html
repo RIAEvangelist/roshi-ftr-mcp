@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy, Storage &amp; Hosting — Roshi's FTR MCP</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <nav class="nav">
+    <a class="nav-brand" href="index.html"><img src="assets/logo.png" alt="Logo"><span>Roshi's FTR MCP</span></a>
+    <div class="nav-links">
+      <a href="index.html">Overview</a><a href="player.html">FTR Player Studio</a><a href="converter.html">Converter &amp; Split</a>
+      <a href="transcription.html">Transcription</a><a href="tools.html">Tools &amp; CLI</a><a href="privacy.html">Privacy &amp; Hosting</a>
+    </div>
+  </nav>
+  <main class="container">
+    <h1>Unified Storage, Sealed-Case Privacy &amp; Hosting Security</h1>
+    <ul>
+      <li><strong>Unified OS-Native Vault Root</strong>: Stores state, SHA-256 FTS5 vault, exports, and logs under <code>%LOCALAPPDATA%\TWiN\Roshi-MCP\ftr\</code> (Windows), <code>~/Library/Application Support/TWiN/Roshi-MCP/ftr/</code> (macOS), or <code>${XDG_DATA_HOME:-~/.local/share}/TWiN/Roshi-MCP/ftr/</code> (Linux) — overridable with <code>TWIN_ROSHI_HOME</code> or <code>ROSHI_FTR_HOME</code>.</li>
+      <li><strong>CLI-Lockable Sealed-Case &amp; Redaction Policy</strong>: Lock ignore rules (case numbers, courtrooms, sealed labels) and PII/custom term redaction via <code>roshi-ftr-cli policy lock</code> so MCP callers cannot weaken protections.</li>
+      <li><strong>Local-Only Default Hosting</strong>: Binds strictly to <code>127.0.0.1</code> at canonical <code>https://roshi.ftr.local/</code> (<code>auto_start=False</code> on-demand policy). Opt-in Intranet (<code>intranet</code>) LAN sharing requires mandatory <code>0600</code> Bearer token authentication.</li>
+      <li><strong>System Resource Guardrails</strong>: Defaults bulk splitting and transcription to <code>resource_profile="balanced"</code> (&lt;=50% CPU cores, native thread caps, RAM headroom backpressure).</li>
+    </ul>
+  </main>
+  <footer class="footer">Roshi's FTR MCP • Privacy &amp; Local Security</footer>
+</body>
+</html>

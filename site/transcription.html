@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transcription &amp; Court Drafts — Roshi's FTR MCP</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <nav class="nav">
+    <a class="nav-brand" href="index.html"><img src="assets/logo.png" alt="Logo"><span>Roshi's FTR MCP</span></a>
+    <div class="nav-links">
+      <a href="index.html">Overview</a><a href="player.html">FTR Player Studio</a><a href="converter.html">Converter &amp; Split</a>
+      <a href="transcription.html">Transcription</a><a href="tools.html">Tools &amp; CLI</a><a href="privacy.html">Privacy &amp; Hosting</a>
+    </div>
+  </nav>
+  <main class="container">
+    <h1>Multi-Channel Courtroom Transcription Bridge</h1>
+    <p>Bridges seamlessly to <a href="https://github.com/RIAEvangelist/roshi-transcription-mcp">Roshi's Transcription MCP</a> for local GPU NVIDIA Nemotron-3 speaker diarization + Parakeet/Whisper ASR.</p>
+    <div class="card-grid">
+      <div class="card"><h3>Per-Channel Chronological Alignment</h3><p>When discrete mics are active (e.g. Judge, Witness, Counsel A/B), each stem can be transcribed independently and merged chronologically with wall-clock + mic provenance.</p></div>
+      <div class="card"><h3>Speaker Context &amp; Roster Inference</h3><p>Automatically passes FTR channel labels and clerk log-note appearances into diarization rosters, attributing names and courtroom roles honestly without fabrication.</p></div>
+      <div class="card"><h3>Non-Destructive Sync &amp; 28-Line Preview</h3><p>Edit turns, Find &amp; Replace, Rename Speaker, or AI Modify non-destructively — keeping <code>raw_transcript.json</code> untouched and syncing <code>.txt</code>/<code>.md</code>/<code>.srt</code>/<code>.vtt</code>/Court PDF/DOCX.</p></div>
+    </div>
+    <p><strong>Honest Uncertified Status:</strong> Every automated output retains an explicit <em>UNOFFICIAL AUTOMATED TRANSCRIPT — NOT A CERTIFIED COURT REPORTER RECORD</em> notice.</p>
+  </main>
+  <footer class="footer">Roshi's FTR MCP • Courtroom Transcription &amp; Non-Destructive Review</footer>
+</body>
+</html>

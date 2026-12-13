@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roshi's FTR MCP — For The Record Player Studio &amp; Splitter</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <nav class="nav">
+    <a class="nav-brand" href="index.html"><img src="assets/logo.png" alt="Logo"><span>Roshi's FTR MCP</span></a>
+    <div class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="player.html">FTR Player Studio</a>
+      <a href="converter.html">Converter &amp; Split</a>
+      <a href="transcription.html">Transcription</a>
+      <a href="tools.html">Tools &amp; CLI</a>
+      <a href="privacy.html">Privacy &amp; Hosting</a>
+    </div>
+  </nav>
+  <main class="container">
+    <div class="hero"><img src="assets/roshi-ftr-mcp-header.png" alt="Roshi's FTR MCP Sanctuary Header"></div>
+    <p><span class="badge">100% Local-First</span> <span class="badge">FFmpeg 8.1+ Native FTR Voice</span> <span class="badge">Zero Cloud Lock-In</span></p>
+    <h1>For The Record (<code>.trm</code>) Multi-Channel Player, Splitter &amp; Studio</h1>
+    <p>Roshi's FTR MCP brings Windows/macOS/Linux AI assistants, Hermes Agent, and a dedicated Web Audio courtroom Player Studio together — decoding discrete 1–8+ courtroom microphone tracks, stitching sequential 5-minute <code>.trm</code> segments cleanly, indexing clerk log notes, and exporting lossless or compressed stems without touching vendor cloud infrastructure.</p>
+
+    <div class="card-grid">
+      <a class="card" href="player.html"><h3>FTR Player Studio</h3><p>8-channel Solo/Mute/Gain mixer, live VU meters, wall-clock readout, Range In/Out clip exports, and synchronized transcripts at <code>https://roshi.ftr.local/</code>.</p></a>
+      <a class="card" href="converter.html"><h3>Converter &amp; Channel Splitter</h3><p>Probe active mics (dB), parse <code>TUTC</code>/<code>TLOC</code> FILETIME clocks, convert to WAV/MP3/M4A/FLAC/OGG, and slice by courtroom wall-clock time.</p></a>
+      <a class="card" href="transcription.html"><h3>Multi-Channel Transcription</h3><p>Bridge to local GPU NVIDIA Nemotron-3 + Parakeet/Whisper per isolated mic channel to keep crosstalk cleanly separated.</p></a>
+      <a class="card" href="tools.html"><h3>19 MCP Tools + CLI + Hermes</h3><p>Full parity across <code>stdio</code>, Streamable HTTP (Hermes), standalone CLI (<code>roshi-ftr-cli</code>), and Studio REST endpoints.</p></a>
+    </div>
+
+    <h2>Quick Install</h2>
+    <pre><code>git clone https://github.com/RIAEvangelist/roshi-ftr-mcp.git
+cd roshi-ftr-mcp
+.\setup.ps1 -InstallPlugin   # Windows PowerShell (or ./setup.sh --install-plugin on macOS/Linux)
+python bootstrap_mcp.py --cli doctor
+python bootstrap_mcp.py --cli app open</code></pre>
+  </main>
+  <footer class="footer">Roshi's FTR MCP • 100% Local Sanctuary Audio Tooling • MIT License</footer>
+</body>
+</html>

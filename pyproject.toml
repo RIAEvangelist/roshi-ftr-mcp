@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roshi-ftr-mcp"
+version = "0.1.0"
+description = "For The Record (.trm) Multi-Channel Courtroom Audio Player, Splitter, Converter, Clerk Log-Note Parser & Transcript Studio MCP."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "RIAEvangelist (Roshi)", email = "flashevangelist@gmail.com"}]
+keywords = ["ftr", "for-the-record", "trm", "courtroom-audio", "audio-converter", "diarization", "transcription", "mcp", "local-first"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Legal Industry",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Sound/Audio :: Conversion",
+]
+dependencies = [
+  "mcp>=1.2.0",
+  "pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "numpy>=1.26.0"]
+
+[project.urls]
+Homepage = "https://riaevangelist.github.io/roshi-ftr-mcp/"
+Repository = "https://github.com/RIAEvangelist/roshi-ftr-mcp"
+Issues = "https://github.com/RIAEvangelist/roshi-ftr-mcp/issues"
+
+[project.scripts]
+roshi-ftr-mcp = "ftr_mcp.server:main"
+roshi-ftr-cli = "ftr_mcp.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ftr_mcp*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

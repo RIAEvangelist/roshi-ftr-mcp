@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCP Tools, Hermes &amp; CLI — Roshi's FTR MCP</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <nav class="nav">
+    <a class="nav-brand" href="index.html"><img src="assets/logo.png" alt="Logo"><span>Roshi's FTR MCP</span></a>
+    <div class="nav-links">
+      <a href="index.html">Overview</a><a href="player.html">FTR Player Studio</a><a href="converter.html">Converter &amp; Split</a>
+      <a href="transcription.html">Transcription</a><a href="tools.html">Tools &amp; CLI</a><a href="privacy.html">Privacy &amp; Hosting</a>
+    </div>
+  </nav>
+  <main class="container">
+    <h1>MCP Tools, Hermes Streamable HTTP &amp; CLI Reference</h1>
+    <table>
+      <thead><tr><th>MCP Tool</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr><td><code>ftr_doctor</code></td><td>Verify FFmpeg 8.1 native <code>ftr</code> decoder, storage paths, hosting, and ecosystem status</td></tr>
+        <tr><td><code>inspect_ftr</code></td><td>Probe <code>.trm</code> files / chronological folders, channel dB activity, FILETIME clocks &amp; DRM</td></tr>
+        <tr><td><code>convert_ftr</code></td><td>Convert &amp; split discrete stems or unified mixes with wall-clock/elapsed slicing</td></tr>
+        <tr><td><code>import_ftr_hearing</code> / <code>list_hearings</code> / <code>search_hearings</code></td><td>Ingest and search SHA-256 FTS5 vault hearings across transcripts and clerk log notes</td></tr>
+        <tr><td><code>get_hearing_details</code> / <code>update_hearing_metadata</code> / <code>attach_log_notes</code></td><td>Manage case metadata, mic speaker names, and <code>.trs</code>/<code>.xml</code>/<code>.log</code> jump markers</td></tr>
+        <tr><td><code>extract_ftr_clip</code></td><td>Slice MP3/WAV/M4A clips by elapsed or courtroom wall-clock time (per channel or mix)</td></tr>
+        <tr><td><code>transcribe_hearing</code> / <code>import_transcript</code> / <code>edit_transcript</code> / <code>transcript_action</code></td><td>Per-channel or mixed local GPU transcription, external SRT/VTT/JSON import, AI Modify &amp; edits</td></tr>
+        <tr><td><code>manage_search_folders</code> / <code>manage_watch_rules</code></td><td>Chronological FTR Search Folder discovery and automated ingest/convert/transcribe rules</td></tr>
+        <tr><td><code>manage_privacy_policy</code> / <code>manage_hosting</code> / <code>open_dashboard</code></td><td>Sealed-case privacy policy, Local/Intranet hosting toggle, and desktop app launcher</td></tr>
+      </tbody>
+    </table>
+    <h2>Hermes &amp; Streamable HTTP Server</h2>
+    <pre><code>python bootstrap_mcp.py --transport streamable-http --host 127.0.0.1 --port 8901</code></pre>
+  </main>
+  <footer class="footer">Roshi's FTR MCP • MCP, Hermes &amp; CLI Parity</footer>
+</body>
+</html>

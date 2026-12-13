@@ -1,0 +1,17 @@
+{
+  "id": "roshi-ftr-mcp",
+  "name": "roshi-ftr-mcp",
+  "displayName": "Roshi's FTR MCP",
+  "version": "0.1.0",
+  "description": "Native For The Record (.trm) Multi-Channel Courtroom Audio Player Studio, Stem Splitter, Converter, Clerk Log-Note Parser & SHA-256 Vault.",
+  "author": "RIAEvangelist (Roshi)",
+  "homepage": "https://riaevangelist.github.io/roshi-ftr-mcp/",
+  "repository": "https://github.com/RIAEvangelist/roshi-ftr-mcp",
+  "license": "MIT",
+  "icon": "./assets/logo.png",
+  "banner": "./assets/roshi-ftr-mcp-header.png",
+  "skills": "./skills/",
+  "rules": "./rules/",
+  "mcpServers": "./mcp_config.json",
+  "keywords": ["ftr", "for-the-record", "trm", "court-audio", "channel-splitter", "transcription", "mcp"]
+}

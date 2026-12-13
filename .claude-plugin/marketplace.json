@@ -1,0 +1,19 @@
+{
+  "name": "roshi-ftr-mcp-marketplace",
+  "owner": {
+    "name": "RIAEvangelist (Roshi)",
+    "url": "https://github.com/RIAEvangelist"
+  },
+  "metadata": {
+    "description": "Official plugin marketplace for Roshi's FTR MCP — For The Record (.trm) courtroom audio player studio, multi-channel stem splitter, converter & SHA-256 vault.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "roshi-ftr-mcp",
+      "description": "Inspect, split, convert, play, search, watch, and transcribe For The Record (.trm) recordings locally.",
+      "version": "0.1.0",
+      "source": "./"
+    }
+  ]
+}
