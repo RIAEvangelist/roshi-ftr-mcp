@@ -1,6 +1,6 @@
 {
   "name": "roshi-ftr-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Native For The Record (.trm) multi-channel courtroom audio player studio, stem splitter, converter, clerk log-note parser & SHA-256 FTS5 vault.",
   "author": {
     "name": "RIAEvangelist (Roshi)",

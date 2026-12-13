@@ -1,6 +1,6 @@
 """Roshi's FTR MCP — Native For The Record (.trm) Player, Multi-Channel Converter & FTS5 Hearing Vault."""
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 SERVICE_ID = "roshi-ftr-mcp"
 SERVICE_NAME = "Roshi's FTR MCP"
