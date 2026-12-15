@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "name": "io.github.RIAEvangelist/roshi-ftr-mcp",
-  "description": "For The Record (.trm) courtroom audio player, multi-channel stem splitter, converter & SHA-256 vault.",
+  "description": "For The Record (.trm) courtroom audio player, stem splitter, converter & SHA-256 FTS5 vault.",
   "repository": {
     "url": "https://github.com/RIAEvangelist/roshi-ftr-mcp",
     "source": "github"
