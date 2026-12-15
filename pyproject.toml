@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "roshi-ftr-mcp"
-version = "0.1.1"
+version = "0.1.2"
 description = "For The Record (.trm) Multi-Channel Courtroom Audio Player, Splitter, Converter, Clerk Log-Note Parser & Transcript Studio MCP."
 readme = "README.md"
 license = {text = "MIT"}
