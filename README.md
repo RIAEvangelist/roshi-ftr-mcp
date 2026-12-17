@@ -1,21 +1,47 @@
 <!-- mcp-name: io.github.RIAEvangelist/roshi-ftr-mcp -->
 
 <p align="center">
-  <img src="assets/roshi-ftr-mcp-header.png" alt="Roshi's FTR MCP — For The Record Courtroom Audio Player, Splitter &amp; Transcript Studio" width="100%">
+  <a href="https://riaevangelist.github.io/roshi-ftr-mcp/">
+    <img src="assets/roshi-ftr-mcp-header.png" alt="Roshi's FTR MCP — For The Record Courtroom Audio Player, Splitter &amp; Transcript Studio" width="100%" />
+  </a>
 </p>
 
 <h1 align="center">Roshi's FTR MCP</h1>
 
 <p align="center">
-  <strong>Native For The Record (<code>.trm</code>) Multi-Channel Courtroom Audio Player Studio, Stem Splitter, Converter, Clerk Log-Note Parser &amp; SHA-256 FTS5 Vault</strong>
+  <strong>Native For The Record (<code>.trm</code>) Multi-Channel Courtroom Audio Player Studio, Stem Splitter, Converter, Clerk Log-Note Parser &amp; SHA-256 FTS5 Vault</strong><br/>
+  First-class local MCP server, standalone CLI, and Player Studio for <strong>Hermes</strong>, <strong>Antigravity</strong>, <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, <strong>OpenClaw</strong>, and <strong>VS Code</strong>.
 </p>
 
 <p align="center">
-  <a href="https://riaevangelist.github.io/roshi-ftr-mcp/"><img src="https://img.shields.io/badge/Docs-GitHub%20Pages-0e7490?style=flat-square&logo=githubpages&logoColor=white" alt="Documentation"></a>
-  <a href="https://glama.ai/mcp/servers/@RIAEvangelist/roshi-ftr-mcp"><img src="https://glama.ai/mcp/servers/@RIAEvangelist/roshi-ftr-mcp/badge.svg" alt="Glama MCP Server"></a>
-  <a href="https://registry.modelcontextprotocol.io/"><img src="https://img.shields.io/badge/MCP-Official%20Registry-d4a853?style=flat-square" alt="MCP Registry"></a>
-  <a href="https://github.com/RIAEvangelist/roshi-ftr-mcp/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-34d399?style=flat-square" alt="MIT License"></a>
-  <img src="https://img.shields.io/badge/FFmpeg-8.1%2B%20Native%20FTR-38bdf8?style=flat-square" alt="FFmpeg 8.1+ Native FTR">
+  <a href="https://riaevangelist.github.io/roshi-ftr-mcp/"><strong>Documentation Site</strong></a> &middot;
+  <a href="https://riaevangelist.github.io/roshi-ftr-mcp/player.html">Player Studio</a> &middot;
+  <a href="https://riaevangelist.github.io/roshi-ftr-mcp/tools.html">MCP Tools</a> &middot;
+  <a href="https://riaevangelist.github.io/roshi-ftr-mcp/cli.html">CLI &amp; Hosts</a> &middot;
+  <a href="https://github.com/RIAEvangelist/roshi-ftr-mcp"><strong>GitHub Repository</strong></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/version-0.1.3-d4a853?style=flat-square" alt="Version 0.1.3" />
+  <img src="https://img.shields.io/badge/python-%3E%3D3.10-38bdf8?style=flat-square" alt="Python >=3.10" />
+  <img src="https://img.shields.io/badge/MCP-2.x%20stdio%20%2B%20HTTP-0ea5e9?style=flat-square" alt="MCP 2.x stdio + HTTP" />
+  <img src="https://img.shields.io/badge/hosts-Hermes%20%7C%20Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20VS%20Code-1e293b?style=flat-square" alt="Multi-AI Hosts" />
+  <img src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-34d399?style=flat-square" alt="Windows | macOS | Linux" />
+  <img src="https://img.shields.io/badge/license-MIT-d4a853?style=flat-square" alt="MIT License" />
+</p>
+
+<p align="center">
+  <strong>Available On:</strong>
+  <a href="https://pypi.org/project/roshi-ftr-mcp/">PyPI</a> &middot;
+  <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.RIAEvangelist/roshi-ftr-mcp">Official MCP Registry</a> &middot;
+  <a href="https://github.com/RIAEvangelist/roshi-ftr-mcp/releases">GitHub Releases</a> &middot;
+  <a href="https://glama.ai/mcp/servers/@RIAEvangelist/roshi-ftr-mcp"><strong>Glama Directory</strong></a>
+</p>
+
+<p align="center">
+  <a href="https://glama.ai/mcp/servers/@RIAEvangelist/roshi-ftr-mcp">
+    <img width="380" height="200" src="https://glama.ai/mcp/servers/@RIAEvangelist/roshi-ftr-mcp/badge" alt="Roshi's FTR MCP on Glama" />
+  </a>
 </p>
 
 > **100% Local-First &amp; Private Legal Vaults**: Audio recordings, multi-channel stems, clerk log notes, SQLite FTS5 databases, and privacy policies stay strictly on your machine under `%LOCALAPPDATA%\TWiN\Roshi-MCP\ftr\` (`~/Library/Application Support/TWiN/Roshi-MCP/ftr/` on macOS, `~/.local/share/TWiN/Roshi-MCP/ftr/` on Linux). Bindings default to `127.0.0.1` only (`https://roshi.ftr.local/`), never bypass DRM, and never label automated transcripts as official or certified court reporter records.

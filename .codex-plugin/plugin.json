@@ -1,6 +1,6 @@
 {
   "name": "roshi-ftr-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Native For The Record (.trm) multi-channel courtroom audio player studio, stem splitter, converter, clerk log-note parser & SHA-256 FTS5 vault.",
   "author": {
     "name": "RIAEvangelist (Roshi)",
@@ -9,7 +9,16 @@
   "homepage": "https://riaevangelist.github.io/roshi-ftr-mcp/",
   "repository": "https://github.com/RIAEvangelist/roshi-ftr-mcp",
   "license": "MIT",
-  "keywords": ["ftr", "for-the-record", "trm", "court-audio", "channel-splitter", "transcription", "mcp", "local-first"],
+  "keywords": [
+    "ftr",
+    "for-the-record",
+    "trm",
+    "court-audio",
+    "channel-splitter",
+    "transcription",
+    "mcp",
+    "local-first"
+  ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
@@ -18,7 +27,11 @@
     "longDescription": "Inspect and convert multi-channel For The Record (.trm) courtroom audio and chronological segment folders locally via FFmpeg 8.1+, split isolated mic tracks, parse clerk log notes (.trs/.xml/.log), play recordings in an 8-channel mixer Studio (https://roshi.ftr.local/), and hand off per-channel or mixed audio to Roshi's Transcription MCP.",
     "developerName": "RIAEvangelist (Roshi)",
     "category": "Productivity",
-    "capabilities": ["Interactive", "Read", "Write"],
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
     "defaultPrompt": [
       "Inspect my FTR .trm courtroom folder and show which microphone channels are active.",
       "Convert and split the active courtroom channels into separate WAV files and extract a clip from 14:15:00 to 14:17:00.",
@@ -29,7 +42,9 @@
     "brandColor": "#0E7490",
     "composerIcon": "./assets/logo.png",
     "logo": "./assets/logo.png",
-    "screenshots": ["./assets/roshi-ftr-mcp-header.png"],
+    "screenshots": [
+      "./assets/roshi-ftr-mcp-header.png"
+    ],
     "supportURL": "https://github.com/RIAEvangelist/roshi-ftr-mcp/issues"
   }
 }
