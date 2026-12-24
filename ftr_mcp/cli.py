@@ -125,9 +125,11 @@ def main(argv: list[str] | None = None) -> int:
     p_scan.add_argument("--no-zips", action="store_true", help="Skip inspecting .zip archives")
 
     p_watch = sub.add_parser("watch", help="Manage FTR Search Folder watch automation rules")
-    p_watch.add_argument("action", choices=("status", "list", "run-once"))
+    p_watch.add_argument("action", choices=("status", "list", "run-once", "probe"))
     p_watch.add_argument("--folder", default=None)
     p_watch.add_argument("--dry-run", action="store_true")
+    p_watch.add_argument("--seed", action="store_true", help="Seed baseline snapshot without emitting changes on first probe.")
+    p_watch.add_argument("--no-save", action="store_true", help="Do not persist updated delta snapshots during probe.")
 
     p_pol = sub.add_parser("policy", help="Inspect, lock, or unlock sealed-case & privacy policy")
     p_pol.add_argument("action", choices=("status", "lock", "unlock", "add-ignore", "remove-ignore"))
@@ -273,6 +275,14 @@ def main(argv: list[str] | None = None) -> int:
                 _print({"rules": w.list_rules()}, as_json=True)
             elif args.action == "run-once":
                 _print(w.run_once(folder_path=args.folder, dry_run=args.dry_run), as_json=True)
+            elif args.action == "probe":
+                res = w.delta_probe(
+                    folder_path=args.folder,
+                    seed_if_empty=args.seed,
+                    update_snapshots=not args.no_save,
+                )
+                _print(res, as_json=True)
+                return 0 if res.get("status") == "ok" else 1
         elif args.cmd == "policy":
             if args.action == "status":
                 _print(policy.summary(), as_json=True)

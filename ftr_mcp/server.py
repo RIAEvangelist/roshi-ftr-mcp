@@ -468,14 +468,26 @@ def manage_watch_rules(
     rule_id: str | None = None,
     folder_path: str | None = None,
     dry_run: bool = False,
+    enabled: bool | None = None,
+    cadence: bool | dict[str, Any] = False,
+    auto_star: bool = False,
+    conversation_id: str | None = None,
+    seed_if_empty: bool = False,
+    update_snapshots: bool = True,
 ) -> dict[str, Any]:
-    """Manage background FTR folder watcher (`status`, `list`, `add`, `toggle`, `delete`, `run_once`, `start`, `stop`)."""
+    """Manage background FTR folder watcher (`status`, `list`, `add`, `toggle`, `delete`, `run_once`, `delta_probe`, `start`, `stop`)."""
     act = (action or "status").strip().lower()
     if act == "status":
         return {"status": "ok", **watcher.status(), "rules": watcher.list_rules()}
     if act == "list":
         rules = watcher.list_rules()
         return {"status": "ok", "count": len(rules), "rules": rules}
+    if act == "delta_probe":
+        return watcher.delta_probe(
+            folder_path=folder_path,
+            seed_if_empty=seed_if_empty,
+            update_snapshots=update_snapshots and not dry_run,
+        )
     if act == "add":
         return {
             "status": "ok",
@@ -486,12 +498,16 @@ def manage_watch_rules(
                 location_filter=location_filter,
                 output_format=output_format,
                 command=command,
+                enabled=True if enabled is None else bool(enabled),
+                cadence=cadence,
+                auto_star=auto_star,
+                conversation_id=conversation_id,
             ),
         }
     if act == "toggle":
         if not rule_id:
             raise ValueError("rule_id is required.")
-        return {"status": "ok", "rule": watcher.toggle_rule(rule_id)}
+        return {"status": "ok", "rule": watcher.toggle_rule(rule_id, enabled=enabled)}
     if act == "delete":
         if not rule_id:
             raise ValueError("rule_id is required.")
@@ -502,7 +518,9 @@ def manage_watch_rules(
         return {"status": "ok", **watcher.start_background()}
     if act == "stop":
         return {"status": "ok", **watcher.stop_background()}
-    raise ValueError("action must be one of: status, list, add, toggle, delete, run_once, start, stop.")
+    raise ValueError(
+        "action must be one of: status, list, add, toggle, delete, run_once, delta_probe, start, stop."
+    )
 
 
 @mcp.tool(
