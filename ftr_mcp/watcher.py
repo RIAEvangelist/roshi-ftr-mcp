@@ -222,6 +222,9 @@ class FtrWatchEngine:
                         self._save_rules(rules)
                         break
         elif restar_cid:
+            prior_status = str(
+                (matched.get("autoStar") if isinstance(matched.get("autoStar"), dict) else {}).get("status") or ""
+            )
             s_res = maybe_star_conversation(restar_cid, starred=True)
             if isinstance(matched.get("autoStar"), dict) and s_res.get("status") == "starred":
                 with self._lock:
@@ -229,8 +232,9 @@ class FtrWatchEngine:
                     for r in rules:
                         if r.get("rule_id") == rule_id and isinstance(r.get("autoStar"), dict):
                             r["autoStar"]["status"] = "starred"
-                            r["autoStar"]["wasAlreadyStarred"] = bool(s_res.get("was_already_starred", False))
-                            r["autoStar"]["autoStarred"] = bool(s_res.get("changed", False))
+                            if prior_status != "starred" or s_res.get("changed"):
+                                r["autoStar"]["wasAlreadyStarred"] = bool(s_res.get("was_already_starred", False))
+                                r["autoStar"]["autoStarred"] = bool(s_res.get("changed", False))
                             matched = r
                             self._save_rules(rules)
                             break
