@@ -25,6 +25,7 @@ from .transcript_editor import (
     load_hearing_studio_payload,
     reanalyze_speakers_in_transcript,
     reset_transcript_to_original,
+    translate_hearing_transcript,
 )
 from .vault import HearingsVault
 from .watcher import FtrWatchEngine
@@ -108,11 +109,17 @@ def main(argv: list[str] | None = None) -> int:
     p_imp_tx.add_argument("hearing_id")
     p_imp_tx.add_argument("source_path")
 
-    p_tr = sub.add_parser("transcript", help="Edit, analyze, or reset transcript")
-    p_tr.add_argument("action", choices=("reanalyze", "analyze", "reset", "rename-speaker"))
+    p_tr = sub.add_parser("transcript", help="Edit, analyze, translate, or reset transcript")
+    p_tr.add_argument("action", choices=("reanalyze", "analyze", "reset", "rename-speaker", "translate"))
     p_tr.add_argument("hearing_id")
     p_tr.add_argument("--from", dest="src_speaker", default="")
     p_tr.add_argument("--to", dest="dst_speaker", default="")
+    p_tr.add_argument("--bilingual-mode", choices=("source_only", "bilingual", "translated_only"), default="bilingual")
+    p_tr.add_argument("--translations-file", default=None)
+    p_tr.add_argument("--reviewer-name", default=None)
+    p_tr.add_argument("--reviewer-license", default=None)
+    p_tr.add_argument("--review-status", choices=("draft_unofficial", "translator_reviewed_official"), default=None)
+    p_tr.add_argument("--formats", nargs="+", default=None)
 
     p_sf = sub.add_parser("search-folders", help="Manage & scan FTR courtroom Search Folders")
     p_sf.add_argument("action", choices=("list", "add", "remove", "scan"))
@@ -238,6 +245,25 @@ def main(argv: list[str] | None = None) -> int:
                 _print(
                     edit_and_sync_transcript(
                         vault, policy, args.hearing_id, rename_speaker_from=args.src_speaker, rename_speaker_to=args.dst_speaker
+                    ),
+                    as_json=True,
+                )
+            elif args.action == "translate":
+                sup_tr = None
+                if args.translations_file:
+                    sup_tr = json.loads(Path(args.translations_file).expanduser().read_text(encoding="utf-8"))
+                _print(
+                    translate_hearing_transcript(
+                        vault,
+                        policy,
+                        args.hearing_id,
+                        target_language=args.dst_speaker,
+                        bilingual_mode=args.bilingual_mode,
+                        translations=sup_tr,
+                        reviewer_name=args.reviewer_name,
+                        reviewer_license=args.reviewer_license,
+                        review_status=args.review_status,
+                        export_formats=args.formats,
                     ),
                     as_json=True,
                 )

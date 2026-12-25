@@ -62,33 +62,50 @@ def render_court_transcript_pages(
     case_number: str = "",
     judge: str = "",
     lines_per_page: int = 28,
+    translated_to: str | None = None,
+    bilingual_mode: str = "source_only",
+    review_label: str | None = None,
 ) -> dict[str, Any]:
     """Render an honest, line-numbered, UNCERTIFIED automated transcript (25 or 28 lines/page)."""
     import textwrap
 
     lines_per_page = 25 if int(lines_per_page) == 25 else 28
+    b_mode = str(bilingual_mode or "source_only").strip().lower()
     body_lines: list[dict[str, Any]] = []
     wrap_width = 58
     if turns:
         for t in turns:
             heading = _format_court_speaker_heading(str(t.get("speaker") or "SPEAKER"))
             txt = " ".join(str(t.get("text") or "").split())
-            if not txt:
+            tr_txt = " ".join(str(t.get("translated_text") or "").split())
+            if not txt and not tr_txt:
                 continue
-            first_prefix = f"               {heading} "
-            wrapped = textwrap.wrap(
-                txt,
-                width=max(24, wrap_width - min(22, len(heading) + 1)),
-                break_long_words=True,
-                break_on_hyphens=False,
-            ) or [txt]
+            render_primary = tr_txt if (b_mode == "translated_only" and tr_txt) else txt
             t_idx = t.get("turn_index", 0)
             s_ms = int(t.get("start_ms") or 0)
-            for idx_line, piece in enumerate(wrapped):
-                line_text = (
-                    f"{first_prefix}{piece}" if idx_line == 0 else f"          {piece}"
-                )
-                body_lines.append({"text": line_text, "turn_index": t_idx, "start_ms": s_ms})
+            if render_primary:
+                first_prefix = f"               {heading} "
+                wrapped = textwrap.wrap(
+                    render_primary,
+                    width=max(24, wrap_width - min(22, len(heading) + 1)),
+                    break_long_words=True,
+                    break_on_hyphens=False,
+                ) or [render_primary]
+                for idx_line, piece in enumerate(wrapped):
+                    line_text = (
+                        f"{first_prefix}{piece}" if idx_line == 0 else f"          {piece}"
+                    )
+                    body_lines.append({"text": line_text, "turn_index": t_idx, "start_ms": s_ms})
+            if b_mode == "bilingual" and tr_txt:
+                tag = str(t.get("target_language") or translated_to or "TR").strip().upper()[:8]
+                tr_wrap = textwrap.wrap(
+                    f"[{tag}] {tr_txt}",
+                    width=max(24, wrap_width - 10),
+                    break_long_words=True,
+                    break_on_hyphens=False,
+                ) or [f"[{tag}] {tr_txt}"]
+                for tr_piece in tr_wrap:
+                    body_lines.append({"text": f"          {tr_piece}", "turn_index": t_idx, "start_ms": s_ms})
     else:
         body_lines.append(
             {
@@ -128,6 +145,10 @@ def render_court_transcript_pages(
         header_block.append(f"JUDICIAL: {judge}")
     if created_at:
         header_block.append(f"RECORDED: {created_at}   DURATION: {duration_display}")
+    if translated_to:
+        header_block.append(f"LANG    : {translated_to} ({b_mode})")
+    if review_label:
+        header_block.append(f"STATUS  : {review_label}")
     header_block.append("======================================================================")
 
     txt_parts = [*header_block, ""]
@@ -145,6 +166,8 @@ def render_court_transcript_pages(
         md_parts.append(f"- **Case / Location**: {case_number or '—'} | {court_location or '—'}")
     if created_at or duration_display:
         md_parts.append(f"- **Recorded**: {created_at or '—'} | **Duration**: {duration_display or '—'}")
+    if translated_to or review_label:
+        md_parts.append(f"- **Translation**: {translated_to or '—'} ({b_mode}) | **Notice**: {review_label or 'UNOFFICIAL AUTOMATED DRAFT'}")
     md_parts.append("")
     for pg in pages:
         md_parts.append(f"## Page {pg['page_number']} / {pg['total_pages']}")
@@ -162,9 +185,28 @@ def render_court_transcript_pages(
     }
 
 
-def format_transcript(transcript: dict[str, Any], fmt: str, *, title: str = "Court Hearing") -> str:
+def format_transcript(
+    transcript: dict[str, Any],
+    fmt: str,
+    *,
+    title: str = "Court Hearing",
+    bilingual_mode: str = "source_only",
+    target_language: str | None = None,
+) -> str:
     turns = transcript.get("turns") or []
     fmt = fmt.strip().lower()
+    b_mode = str(bilingual_mode or "source_only").strip().lower()
+    tag = str(target_language or "TR").strip().upper()[:8]
+
+    def _turn_texts(t: dict[str, Any]) -> tuple[str, str]:
+        orig = str(t.get("text") or "").strip()
+        tr = str(t.get("translated_text") or "").strip()
+        if b_mode == "translated_only" and tr:
+            return tr, ""
+        if b_mode == "bilingual" and tr:
+            return orig, tr
+        return orig, ""
+
     if fmt == "json":
         return json.dumps(transcript, indent=2, ensure_ascii=False) + "\n"
     if fmt == "srt":
@@ -172,15 +214,22 @@ def format_transcript(transcript: dict[str, Any], fmt: str, *, title: str = "Cou
         for idx, t in enumerate(turns, start=1):
             s = _format_srt_ts(int(t.get("start_ms") or 0))
             e = _format_srt_ts(max(int(t.get("start_ms") or 0) + 500, int(t.get("end_ms") or 0)))
-            blocks.append(f"{idx}\n{s} --> {e}\n{t.get('speaker', 'Speaker')}: {t.get('text', '')}\n")
+            main_txt, tr_txt = _turn_texts(t)
+            body = f"{t.get('speaker', 'Speaker')}: {main_txt}"
+            if tr_txt:
+                body += f"\n[{tag}] {tr_txt}"
+            blocks.append(f"{idx}\n{s} --> {e}\n{body}\n")
         return "\n".join(blocks)
     if fmt == "vtt":
         lines = ["WEBVTT", ""]
         for t in turns:
             s = _format_ts_ms(int(t.get("start_ms") or 0))
             e = _format_ts_ms(max(int(t.get("start_ms") or 0) + 500, int(t.get("end_ms") or 0)))
+            main_txt, tr_txt = _turn_texts(t)
             lines.append(f"{s} --> {e}")
-            lines.append(f"<v {t.get('speaker', 'Speaker')}>{t.get('text', '')}</v>")
+            lines.append(f"<v {t.get('speaker', 'Speaker')}>{main_txt}</v>")
+            if tr_txt:
+                lines.append(f"[{tag}] {tr_txt}")
             lines.append("")
         return "\n".join(lines)
     if fmt == "md":
@@ -188,11 +237,19 @@ def format_transcript(transcript: dict[str, Any], fmt: str, *, title: str = "Cou
         for t in turns:
             wc = f" ({t['wall_clock_display']})" if t.get("wall_clock_display") else ""
             ch = f" · Ch {t['channel_index']}" if t.get("channel_index") else ""
-            out.append(f"- **`[{t.get('start_display', '00:00:00.000')}{wc}{ch}]` {t.get('speaker', 'Speaker')}**: {t.get('text', '')}")
+            main_txt, tr_txt = _turn_texts(t)
+            out.append(f"- **`[{t.get('start_display', '00:00:00.000')}{wc}{ch}]` {t.get('speaker', 'Speaker')}**: {main_txt}")
+            if tr_txt:
+                out.append(f"  > **[{tag}]** {tr_txt}")
         return "\n".join(out) + "\n"
-    return "\n\n".join(
-        f"[{t.get('start_display', '00:00:00.000')}] {t.get('speaker', 'Speaker')}: {t.get('text', '')}" for t in turns
-    ) + "\n"
+    blocks_txt: list[str] = []
+    for t in turns:
+        main_txt, tr_txt = _turn_texts(t)
+        blk = f"[{t.get('start_display', '00:00:00.000')}] {t.get('speaker', 'Speaker')}: {main_txt}"
+        if tr_txt:
+            blk += f"\n  [{tag}] {tr_txt}"
+        blocks_txt.append(blk)
+    return "\n\n".join(blocks_txt) + ("\n" if blocks_txt else "")
 
 
 def discover_export_files(raw_row: dict[str, Any]) -> dict[str, str]:
@@ -613,6 +670,9 @@ def load_hearing_studio_payload(
             "pages": court_obj["pages"],
         },
         "exports": export_items,
+        "translations": sorted(p.stem for p in (Path(str(raw.get("transcript_dir") or raw.get("hearing_dir") or "")) / "translations").glob("*.json"))
+        if (Path(str(raw.get("transcript_dir") or raw.get("hearing_dir") or "")) / "translations").is_dir()
+        else [],
         "analysis": analysis_data,
     }
 
@@ -1692,4 +1752,331 @@ def answer_verification_question(
         "dismissed": bool(dismiss),
         "answer": clean_ans,
         "studio": load_hearing_studio_payload(vault, policy, hearing_id),
+    }
+
+
+_FTR_TRANSLATION_LANGUAGES: dict[str, dict[str, Any]] = {
+    "en": {"name": "English", "rtl": False},
+    "es": {"name": "Spanish", "rtl": False},
+    "zh": {"name": "Chinese (Simplified)", "rtl": False},
+    "hi": {"name": "Hindi", "rtl": False},
+    "ar": {"name": "Arabic", "rtl": True},
+    "pt": {"name": "Portuguese", "rtl": False},
+    "fr": {"name": "French", "rtl": False},
+    "ja": {"name": "Japanese", "rtl": False},
+    "de": {"name": "German", "rtl": False},
+    "ko": {"name": "Korean", "rtl": False},
+    "vi": {"name": "Vietnamese", "rtl": False},
+    "tl": {"name": "Tagalog", "rtl": False},
+}
+
+_FTR_LANGUAGE_ALIASES: dict[str, str] = {
+    "english": "en",
+    "spanish": "es",
+    "espanol": "es",
+    "español": "es",
+    "chinese": "zh",
+    "mandarin": "zh",
+    "hindi": "hi",
+    "arabic": "ar",
+    "portuguese": "pt",
+    "french": "fr",
+    "francais": "fr",
+    "français": "fr",
+    "japanese": "ja",
+    "german": "de",
+    "deutsch": "de",
+    "korean": "ko",
+    "vietnamese": "vi",
+    "tagalog": "tl",
+    "filipino": "tl",
+    "fil": "tl",
+}
+
+
+def normalize_ftr_language_code(language: str | None) -> tuple[str, str, bool]:
+    raw = str(language or "").strip()
+    if not raw:
+        raise ValueError("target_language is required.")
+    low = raw.lower().replace("_", "-")
+    if low in _FTR_LANGUAGE_ALIASES:
+        code = _FTR_LANGUAGE_ALIASES[low]
+    else:
+        primary = low.split("-", 1)[0]
+        code = _FTR_LANGUAGE_ALIASES.get(primary, primary)
+    info = _FTR_TRANSLATION_LANGUAGES.get(code)
+    if info:
+        return code, str(info["name"]), bool(info["rtl"])
+    safe_code = re.sub(r"[^a-z0-9-]+", "-", low).strip("-") or "custom"
+    return safe_code, raw, safe_code in {"ar", "he", "fa", "ur"}
+
+
+def translate_hearing_transcript(
+    vault: HearingsVault,
+    policy: PrivacyPolicy,
+    hearing_id: str,
+    *,
+    target_language: str,
+    bilingual_mode: str = "bilingual",
+    translations: dict[str, str] | list[str] | None = None,
+    reviewer_name: str | None = None,
+    reviewer_license: str | None = None,
+    review_status: str | None = None,
+    export_formats: list[str] | None = None,
+) -> dict[str, Any]:
+    """Non-destructively translate a vaulted FTR transcript and export bilingual/translated court files.
+
+    Applies PrivacyPolicy redaction BEFORE any local LLM call, preserves immutable raw_transcript.json
+    and correction_history, and fails closed to UNOFFICIAL TRANSLATION DRAFT without `reviewer_name`.
+    """
+    raw = vault.get_hearing_raw(hearing_id)
+    if not raw:
+        raise LookupError(f"Hearing {hearing_id!r} not found.")
+    pub = vault.get_hearing(hearing_id)
+    if not pub:
+        raise LookupError(f"Hearing {hearing_id!r} not found.")
+
+    mode = str(bilingual_mode or "bilingual").strip().lower()
+    if mode not in ("source_only", "bilingual", "translated_only"):
+        raise ValueError("bilingual_mode must be one of: source_only, bilingual, translated_only.")
+
+    code, lang_name, is_rtl = normalize_ftr_language_code(target_language)
+    transcript = load_normalized_transcript(vault, raw)
+    turns: list[dict[str, Any]] = transcript.get("turns") or []
+    if not turns:
+        raise ValueError("This hearing has no transcript turns yet.")
+
+    redacted_turns: list[dict[str, Any]] = []
+    for idx, t in enumerate(turns):
+        rec = dict(t)
+        rec["turn_index"] = int(t.get("turn_index", idx))
+        rec["turn_id"] = str(t.get("turn_id") or f"T{idx + 1:04d}")
+        rec["speaker"] = policy.redact_text(str(t.get("speaker") or f"Speaker {idx + 1}"))
+        rec["text"] = policy.redact_text(str(t.get("text") or ""))
+        redacted_turns.append(rec)
+
+    tr_map: dict[str, str] = {}
+    provider = "supplied"
+    model_used: str | None = None
+
+    if translations is not None:
+        if isinstance(translations, dict):
+            for idx, rt in enumerate(redacted_turns):
+                tid = rt["turn_id"]
+                val = translations.get(tid)
+                if val is None and str(idx) in translations:
+                    val = translations[str(idx)]
+                if val is not None and str(val).strip():
+                    tr_map[tid] = policy.redact_text(str(val).strip())
+        elif isinstance(translations, list):
+            for idx, rt in enumerate(redacted_turns):
+                if idx < len(translations) and str(translations[idx] or "").strip():
+                    tr_map[rt["turn_id"]] = policy.redact_text(str(translations[idx]).strip())
+        else:
+            raise ValueError("translations must be a dict mapping turn_id -> text or a list aligned to turns.")
+    else:
+        provider = "local_llm"
+        sys_prompt = (
+            "You are a precise courtroom & legal transcript translator inside Roshi's FTR MCP.\n"
+            f"Translate each courtroom turn verbatim into {lang_name} ({code}).\n"
+            "Rules:\n"
+            "- Preserve names, dates, case numbers, statutory citations, redaction tokens, and legal register.\n"
+            "- Never summarize, skip, alter facts, or fabricate testimony.\n"
+            '- Return ONLY valid JSON: {"translations": {"T0001": "...", ...}}'
+        )
+        step = 12
+        for start_i in range(0, len(redacted_turns), step):
+            chunk = [
+                {"turn_id": rt["turn_id"], "text": rt["text"]}
+                for rt in redacted_turns[start_i : start_i + step]
+                if rt["text"].strip()
+            ]
+            if not chunk:
+                continue
+            parsed, model_name = _call_local_llm_json(
+                sys_prompt,
+                json.dumps({"turns": chunk}, ensure_ascii=False),
+                max_tokens=1800,
+                temperature=0.1,
+                timeout=90.0,
+            )
+            if model_name:
+                model_used = model_name
+            if not model_used and not parsed:
+                return {
+                    "status": "model_unavailable",
+                    "hearing_id": hearing_id,
+                    "target_language": code,
+                    "target_language_name": lang_name,
+                    "rtl": is_rtl,
+                    "error": (
+                        "No running local LLM found in Roshi Environment / Model Manager "
+                        "(https://roshi.models.local/), and no explicit translations were supplied."
+                    ),
+                }
+            if isinstance(parsed, dict):
+                inner = parsed.get("translations") if isinstance(parsed.get("translations"), dict) else parsed
+                if isinstance(inner, dict):
+                    for k, v in inner.items():
+                        if str(v or "").strip():
+                            tr_map[str(k)] = policy.redact_text(str(v).strip())
+
+        if redacted_turns and not tr_map:
+            return {
+                "status": "translation_error",
+                "hearing_id": hearing_id,
+                "target_language": code,
+                "target_language_name": lang_name,
+                "model": model_used,
+                "error": "Local LLM returned no valid translations.",
+            }
+
+    rev_name = (reviewer_name or "").strip() or None
+    rev_lic = (reviewer_license or "").strip() or None
+    req_status = (review_status or "draft_unofficial").strip().lower()
+    if req_status == "translator_reviewed_official" and rev_name:
+        effective_review = f"Translator-Reviewed ({lang_name}): {rev_name}" + (f" — {rev_lic}" if rev_lic else "")
+        effective_banner = "TRANSLATOR-REVIEWED TRANSCRIPT"
+    else:
+        effective_review = "UNOFFICIAL TRANSLATION DRAFT — NOT A CERTIFIED COURT INTERPRETER OR REPORTER RECORD"
+        effective_banner = "UNOFFICIAL TRANSLATION DRAFT"
+
+    annotated_turns: list[dict[str, Any]] = []
+    for rt in redacted_turns:
+        rec = dict(rt)
+        rec["target_language"] = code.upper()
+        rec["translated_text"] = tr_map.get(rt["turn_id"], "")
+        annotated_turns.append(rec)
+
+    t_dir = Path(str(raw.get("transcript_dir") or raw.get("hearing_dir") or ""))
+    t_dir.mkdir(parents=True, exist_ok=True)
+    tr_dir = t_dir / "translations"
+    tr_dir.mkdir(parents=True, exist_ok=True)
+
+    artifact = {
+        "hearing_id": hearing_id,
+        "target_language": code,
+        "target_language_name": lang_name,
+        "rtl": is_rtl,
+        "bilingual_mode": mode,
+        "provider": provider,
+        "model": model_used,
+        "translated_utc": _utc_now_iso(),
+        "effective_status_banner": effective_banner,
+        "review_label": effective_review,
+        "translations": tr_map,
+    }
+    art_path = tr_dir / f"{code}.json"
+    art_path.write_text(json.dumps(artifact, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    dur_display = format_duration_hms(float(pub.get("duration_seconds") or 0.0))
+    court_obj = render_court_transcript_pages(
+        annotated_turns,
+        title=f"{pub['title']} ({lang_name})",
+        created_at=pub.get("wall_clock_start") or pub.get("date_str") or "",
+        duration_display=dur_display,
+        court_location=pub.get("court_location") or "",
+        case_number=pub.get("case_number") or "",
+        judge=pub.get("judge") or "",
+        translated_to=lang_name,
+        bilingual_mode=mode,
+        review_label=effective_banner,
+    )
+
+    tr_doc = {
+        **transcript,
+        "target_language": code,
+        "target_language_name": lang_name,
+        "bilingual_mode": mode,
+        "review_label": effective_review,
+        "turns": annotated_turns,
+    }
+
+    req_fmts = [f.strip().lower() for f in (export_formats or ["court_txt", "court_md", "txt", "md", "srt", "vtt"])]
+    files: dict[str, str] = {"translation_json": str(art_path)}
+    warnings: list[str] = []
+
+    if "court_txt" in req_fmts:
+        p = t_dir / f"transcript_{code}_COURT.txt"
+        p.write_text(court_obj["text"], encoding="utf-8")
+        files["court_txt"] = str(p)
+    if "court_md" in req_fmts:
+        p = t_dir / f"transcript_{code}_COURT.md"
+        p.write_text(court_obj["markdown"], encoding="utf-8")
+        files["court_md"] = str(p)
+    for fmt_key in ("txt", "md", "srt", "vtt"):
+        if fmt_key in req_fmts:
+            p = t_dir / f"transcript_{code}.{fmt_key}"
+            p.write_text(
+                format_transcript(
+                    tr_doc,
+                    fmt_key,
+                    title=f"{pub['title']} ({lang_name})",
+                    bilingual_mode=mode,
+                    target_language=code,
+                ),
+                encoding="utf-8",
+            )
+            files[fmt_key] = str(p)
+
+    if any(k in req_fmts for k in ("pdf", "docx")):
+        try:
+            from diarization_mcp.court_formatter import TranscriptMetadata, render_all_formats  # type: ignore[import-not-found]
+
+            tm = TranscriptMetadata(
+                title=f"{pub['title']} ({lang_name})",
+                court_name=pub.get("court_location") or None,
+                case_number=pub.get("case_number") or None,
+                judge=pub.get("judge") or None,
+                source_kind="ftr_export",
+                bilingual_mode=mode,
+                translated_to=lang_name,
+                translated_by=f"Local LLM ({model_used})" if model_used else "Supplied Translation Draft",
+                reviewer_name=rev_name,
+                reviewer_license=rev_lic,
+                review_status=req_status,
+            )
+            smap: dict[str, dict[str, Any]] = {}
+            diar_turns: list[dict[str, Any]] = []
+            for idx, at in enumerate(annotated_turns):
+                cid = f"S{int(at.get('speaker_id') or idx + 1)}"
+                sp_lbl = str(at.get("speaker") or cid).strip()
+                smap.setdefault(cid, {"cluster_id": cid, "court_label": sp_lbl.upper(), "name": sp_lbl, "confidence": "high"})
+                dt_item = dict(at)
+                dt_item["cluster_id"] = cid
+                dt_item["start"] = float(at.get("start_ms") or 0) / 1000.0
+                dt_item["end"] = float(at.get("end_ms") or 0) / 1000.0
+                if mode == "translated_only" and at.get("translated_text"):
+                    dt_item["text"] = at["translated_text"]
+                diar_turns.append(dt_item)
+            fmt_sub = [f for f in ("pdf", "docx") if f in req_fmts]
+            rr = render_all_formats(
+                diar_turns,
+                smap,
+                {"job_id": hearing_id, "probe": {"path": str(raw.get("audio_path") or hearing_id)}},
+                tm,
+                t_dir,
+                stem=f"transcript_{code}",
+                formats=fmt_sub,
+            )
+            files.update(rr.get("files") or {})
+            warnings.extend(rr.get("warnings") or [])
+        except Exception as exc:
+            warnings.append(f"Optional PDF/DOCX render skipped: {exc}")
+
+    return {
+        "status": "ok",
+        "hearing_id": hearing_id,
+        "target_language": code,
+        "target_language_name": lang_name,
+        "rtl": is_rtl,
+        "bilingual_mode": mode,
+        "provider": provider,
+        "model": model_used,
+        "turn_count": len(annotated_turns),
+        "translated_count": sum(1 for a in annotated_turns if a.get("translated_text")),
+        "effective_status_banner": effective_banner,
+        "review_label": effective_review,
+        "files": files,
+        "warnings": warnings,
     }

@@ -32,6 +32,7 @@ from .transcript_editor import (
     load_hearing_studio_payload,
     reanalyze_speakers_in_transcript,
     reset_transcript_to_original,
+    translate_hearing_transcript,
 )
 from .vault import HearingsVault
 from .watcher import FtrWatchEngine
@@ -390,8 +391,15 @@ def transcript_action(
     action: str,
     instruction: str = "",
     apply: bool = False,
+    target_language: str | None = None,
+    bilingual_mode: str = "bilingual",
+    translations: dict[str, str] | list[str] | None = None,
+    reviewer_name: str | None = None,
+    reviewer_license: str | None = None,
+    review_status: str | None = None,
+    formats: list[str] | None = None,
 ) -> dict[str, Any]:
-    """Run `reanalyze_speakers`, `analyze_hearing`, `ai_modify` (preview or `apply=True`), or `reset_raw` on a vaulted hearing."""
+    """Run `reanalyze_speakers`, `analyze_hearing`, `ai_modify`, `reset_raw`, or `translate` on a vaulted hearing."""
     act = (action or "").strip().lower()
     if act == "reanalyze_speakers":
         return reanalyze_speakers_in_transcript(vault, policy, hearing_id)
@@ -401,7 +409,22 @@ def transcript_action(
         return ai_modify_transcript(vault, policy, hearing_id, instruction=instruction, apply=apply)
     if act == "reset_raw":
         return reset_transcript_to_original(vault, policy, hearing_id)
-    raise ValueError("action must be one of: reanalyze_speakers, analyze_hearing, ai_modify, reset_raw.")
+    if act == "translate":
+        if not target_language:
+            raise ValueError("target_language is required for action='translate'.")
+        return translate_hearing_transcript(
+            vault,
+            policy,
+            hearing_id,
+            target_language=target_language,
+            bilingual_mode=bilingual_mode,
+            translations=translations,
+            reviewer_name=reviewer_name,
+            reviewer_license=reviewer_license,
+            review_status=review_status,
+            export_formats=formats,
+        )
+    raise ValueError("action must be one of: reanalyze_speakers, analyze_hearing, ai_modify, reset_raw, translate.")
 
 
 @mcp.tool(
