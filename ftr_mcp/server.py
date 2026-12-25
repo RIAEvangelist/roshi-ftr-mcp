@@ -14,7 +14,7 @@ from typing import Any
 from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 
-from . import CANONICAL_URL, DEFAULT_MCP_HTTP_PORT, DEFAULT_PORT, LOCAL_HOSTNAME, SERVICE_BLURB, SERVICE_ID, SERVICE_NAME, __version__
+from . import CANONICAL_URL, DEFAULT_MCP_HTTP_PORT, DEFAULT_PORT, LICENSE_SPDX, LOCAL_HOSTNAME, OPTIONAL_BUNDLE_SKU_ID, SERVICE_BLURB, SERVICE_ID, SERVICE_NAME, SKU_ID, __version__
 from .audio import extract_clip, find_ffmpeg, find_ffprobe, open_in_player, resolve_time_or_wallclock
 from .config import get_exports_dir, get_service_root
 from .converter import convert_ftr_source
@@ -80,6 +80,11 @@ def ftr_doctor() -> dict[str, Any]:
     return {
         "status": "ok" if (ffmpeg and has_ftr_dec) else "degraded",
         "service_id": SERVICE_ID,
+        "sku": SKU_ID,
+        "optional_bundle_sku": OPTIONAL_BUNDLE_SKU_ID,
+        "standalone_mode": True,
+        "requires_transcription_mcp": False,
+        "license_spdx": LICENSE_SPDX,
         "version": __version__,
         "canonical_url": CANONICAL_URL,
         "ffmpeg": ffmpeg,

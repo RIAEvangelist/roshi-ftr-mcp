@@ -14,3 +14,6 @@ CANONICAL_URL = f"https://{LOCAL_HOSTNAME}/"
 DEFAULT_PORT = 8801
 DEFAULT_MCP_HTTP_PORT = 8901
 CLI_NAME = "roshi-ftr-cli"
+SKU_ID = "standalone-roshi-ftr-mcp"
+OPTIONAL_BUNDLE_SKU_ID = "bundle-csr-ftr-transcription"
+LICENSE_SPDX = "MIT"

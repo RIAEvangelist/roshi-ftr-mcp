@@ -19,7 +19,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-from . import CANONICAL_URL, DEFAULT_PORT, LOCAL_HOSTNAME, SERVICE_BLURB, SERVICE_ID, SERVICE_NAME
+from . import CANONICAL_URL, DEFAULT_PORT, LOCAL_HOSTNAME, OPTIONAL_BUNDLE_SKU_ID, SERVICE_BLURB, SERVICE_ID, SERVICE_NAME, SKU_ID
 from .config import get_service_root
 
 SERVER_MANAGER_URL = os.environ.get("ROSHI_SERVER_MANAGER_URL", "https://roshi.servers.local").rstrip("/")
@@ -329,6 +329,10 @@ def ecosystem_status() -> dict[str, Any]:
 
     t_info = detect_transcription_mcp()
     return {
+        "sku": SKU_ID,
+        "optional_bundle_sku": OPTIONAL_BUNDLE_SKU_ID,
+        "standalone_mode": True,
+        "requires_transcription_mcp": False,
         "canonical_url": CANONICAL_URL,
         "server_manager": {
             "url": SERVER_MANAGER_URL,

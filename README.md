@@ -53,8 +53,9 @@
 - **Native `.trm` Decoding &amp; Multi-Channel Splitting (FFmpeg 8.1+)**: Decodes For The Record FTR Voice (`0x4180`) `.trm` containers (`AVI` / `ASF` / `WMA` / `AAC`) with discrete 1–8+ mic channel activity measurement (`dB`), isolated per-channel stem export (`.wav`, `.mp3`, `.m4a`, `.flac`, `.ogg`), spatial stereo or mono mixdowns, and elapsed OR courtroom wall-clock (`TUTC`/`TLOC` FILETIME) range trimming.
 - **Chronological Segment Stitching &amp; Clerk Log Notes**: Automatically discovers and seamlessly stitches sequential ~5-minute courtroom `.trm` chunks with session-break markers, parses sidecar `.trs` / `.xml` / `.log` / `.txt` / `.csv` clerk log notes into jump markers, and detects sealed/DRM-locked `.trm` files honestly without bypassing access controls.
 - **Interactive FTR Player Studio ([https://roshi.ftr.local/](https://roshi.ftr.local/))**: Full 3-column resizable/minimizable Studio + Theater (`T`) + Immersive Fullscreen (`F`) + Compact bar with synchronized Web Audio API **Solo / Mute / Gain (0–200%) / live VU meters / Stereo Pan** across all courtroom channels, `0.5x–2.0x` pitch-compensated playback, clickable wall-clock readout, synchronized click-to-jump transcripts, 28-line court draft preview, highlight-to-listen, and instant Range In/Out clip export.
-- **FTS5 Hearings Vault &amp; Folder Watcher**: SHA-256 chain-of-custody local vault (`vault.db`), registered FTR Search Folders sorted by courtroom and date, and declarative Watch rules (`session_added`, `session_updated` -> auto import / convert / transcribe / Agent Board event).
-- **Multi-Channel Courtroom Transcription Bridge**: Connects to [Roshi's Transcription MCP](https://github.com/RIAEvangelist/roshi-transcription-mcp) (`roshi-transcription-mcp`) to run local GPU NVIDIA Nemotron-3 diarization + Parakeet/Whisper per isolated mic channel (`channel_mode="per_channel"`) with chronological turn alignment — solving courtroom crosstalk and interruptions.
+- **FTS5 Hearings Vault &amp; Folder Watcher**: SHA-256 chain-of-custody local vault (`vault.db`), registered FTR Search Folders sorted by courtroom and date, and declarative Watch rules (`session_added`, `session_updated` -> auto import / convert / watch / Agent Board event).
+- **100% Standalone `.trm` &amp; CSR Package (`standalone-roshi-ftr-mcp`)**: Playback, channel isolation, format conversion, wall-clock clipping, clerk log-note parsing, and external `.srt`/`.vtt`/`.txt`/`.json` transcript import/editing run completely standalone with **zero forced requirement** for `roshi-transcription-mcp`.
+- **Optional Multi-Channel Courtroom Transcription Bridge (`bundle-csr-ftr-transcription`)**: Optionally connect [Roshi's Transcription MCP](https://github.com/RIAEvangelist/roshi-transcription-mcp) (`standalone-roshi-transcription-mcp`) when you also want local GPU NVIDIA Nemotron-3 diarization + Parakeet/Whisper per isolated mic channel (`channel_mode="per_channel"`) with chronological turn alignment.
 - **First-Class Hermes, CLI, REST &amp; Ecosystem Support**: Works over `stdio`, `streamable-http` (for **Hermes Agent** &amp; open-source clients), standalone CLI (`roshi-ftr-cli`), HTTP/REST Studio API, installable Local Desktop App (`/manifest.webmanifest`), and optional integration with [Roshi's Environment Manager](https://github.com/RIAEvangelist/roshi-environment-mcp), [Server Manager](https://github.com/RIAEvangelist/roshi-server-manager-mcp), [Model Manager](https://github.com/RIAEvangelist/roshi-model-manager-mcp), and [Agent Board](https://github.com/RIAEvangelist/roshi-agent-board-mcp).
 
 ---
@@ -109,9 +110,12 @@ python bootstrap_mcp.py --cli app open
 
 ---
 
-## Documentation
+## Documentation &amp; Licensing
 
 Full guides, player walkthroughs, tool schemas, and privacy documentation live on the project docs site:
 **[https://riaevangelist.github.io/roshi-ftr-mcp/](https://riaevangelist.github.io/roshi-ftr-mcp/)**
+
+- **Open Source License:** MIT License ([LICENSE](LICENSE))
+- **Commercial Licensing &amp; Standalone SKUs (`standalone-roshi-ftr-mcp` / optional `bundle-csr-ftr-transcription`):** See [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md)
 
 MIT License © 2026 RIAEvangelist (Roshi).
