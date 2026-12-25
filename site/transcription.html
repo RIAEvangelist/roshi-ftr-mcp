@@ -16,8 +16,8 @@
     </div>
   </nav>
   <main class="container">
-    <h1>Multi-Channel Courtroom Transcription Bridge</h1>
-    <p>Bridges seamlessly to <a href="https://github.com/RIAEvangelist/roshi-transcription-mcp">Roshi's Transcription MCP</a> for local GPU NVIDIA Nemotron-3 speaker diarization + Parakeet/Whisper ASR.</p>
+    <h1>Optional Multi-Channel Courtroom Transcription Bridge</h1>
+    <p><strong>Roshi's FTR MCP</strong> (<code>standalone-roshi-ftr-mcp</code>) runs 100% standalone for <code>.trm</code> playback, stem splitting, format conversion, log-note parsing, and external transcript import. When paired optionally with <a href="https://github.com/RIAEvangelist/roshi-transcription-mcp">Roshi's Transcription MCP</a> (<code>standalone-roshi-transcription-mcp</code> / <code>bundle-csr-ftr-transcription</code>), you can run local GPU NVIDIA Nemotron-3 speaker diarization + Parakeet/Whisper ASR directly on isolated channel stems.</p>
     <div class="card-grid">
       <div class="card"><h3>Per-Channel Chronological Alignment</h3><p>When discrete mics are active (e.g. Judge, Witness, Counsel A/B), each stem can be transcribed independently and merged chronologically with wall-clock + mic provenance.</p></div>
       <div class="card"><h3>Speaker Context &amp; Roster Inference</h3><p>Automatically passes FTR channel labels and clerk log-note appearances into diarization rosters, attributing names and courtroom roles honestly without fabrication.</p></div>

@@ -81,12 +81,18 @@ def transcription_mcp_install_guidance(audio_hint: str = "") -> dict[str, Any]:
     return {
         "status": "transcription_mcp_not_installed",
         "installed": False,
+        "standalone_available": True,
+        "requires_transcription_mcp": False,
         "repo_url": TRANSCRIPTION_MCP_REPO_URL,
         "required_mcp": "roshi-transcription-mcp",
+        "optional_sku": "standalone-roshi-transcription-mcp",
+        "optional_bundle_sku": "bundle-csr-ftr-transcription",
         "message": (
-            "Roshi's Transcription MCP (`roshi-transcription-mcp`) is not installed yet. "
-            f"Install it from {TRANSCRIPTION_MCP_REPO_URL} to enable local GPU NVIDIA Nemotron-3 "
-            "speaker diarization, Parakeet/Whisper ASR, and CSR-ready court PDF/DOCX exports."
+            "Optional Roshi's Transcription MCP (`roshi-transcription-mcp`) is not installed yet. "
+            "All FTR (.trm) Player Studio, stem splitting, format conversion, wall-clock slicing, "
+            "clerk log-note parsing, and external transcript import tools remain 100% functional standalone. "
+            f"Install `roshi-transcription-mcp` from {TRANSCRIPTION_MCP_REPO_URL} only if you also want "
+            "local GPU NVIDIA Nemotron-3 speaker diarization, Parakeet/Whisper ASR, and CSR-ready court PDF/DOCX exports."
         ),
         "install_commands": {
             "windows_powershell": [
