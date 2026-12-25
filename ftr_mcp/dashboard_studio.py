@@ -68,9 +68,16 @@ _STUDIO_CSS = r"""
     transition: border-color 120ms, background 120ms, transform 80ms; min-height: 28px;
   }
   button:hover:not(:disabled) { border-color: rgba(56, 189, 248, 0.55); background: rgba(26, 48, 78, 0.95); }
-  button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+  button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible, a:focus-visible {
     outline: 2px solid var(--cyan); outline-offset: 2px;
   }
+  .skip-link {
+    position: absolute; top: -48px; inset-inline-start: 14px; z-index: 200;
+    padding: 7px 14px; border-radius: 8px; background: var(--gold-bright);
+    color: #060d18; font-weight: 700; font-size: 0.85rem; text-decoration: none;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5); transition: top 120ms ease;
+  }
+  .skip-link:focus, .skip-link:focus-visible { top: 10px; }
   button:disabled { opacity: 0.45; cursor: not-allowed; }
   button.primary {
     background: linear-gradient(135deg, rgba(212, 168, 83, 0.22), rgba(56, 189, 248, 0.16));
@@ -559,9 +566,39 @@ _STUDIO_JS = r"""
       } catch { return '--:--:--'; }
     }
 
+    function syncStudioDocumentLocale() {
+      const root = document.documentElement;
+      if (!root) return;
+      let lang = '';
+      try {
+        const q = new URLSearchParams(window.location.search || '').get('lang') || '';
+        if (q.trim()) lang = q.trim();
+      } catch {}
+      if (!lang && Array.isArray(navigator.languages) && navigator.languages.length) {
+        lang = String(navigator.languages[0] || '');
+      }
+      if (!lang && navigator.language) lang = String(navigator.language);
+      let base = 'en';
+      if (lang) {
+        try {
+          base = (typeof Intl !== 'undefined' && Intl.Locale)
+            ? (new Intl.Locale(lang).language || 'en')
+            : lang.toLowerCase().split(/[-_]/)[0];
+        } catch {
+          base = lang.toLowerCase().split(/[-_]/)[0] || 'en';
+        }
+      }
+      root.setAttribute('lang', base || 'en');
+      root.setAttribute('dir', base === 'ar' ? 'rtl' : 'ltr');
+    }
+    syncStudioDocumentLocale();
+
     function switchWorkspace(name) {
       document.querySelectorAll('.rail-btn').forEach((b) => {
-        b.classList.toggle('active', b.dataset.view === name);
+        const active = b.dataset.view === name;
+        b.classList.toggle('active', active);
+        if (active) b.setAttribute('aria-current', 'page');
+        else b.removeAttribute('aria-current');
       });
       document.querySelectorAll('.view-panel').forEach((p) => {
         p.classList.toggle('active', p.id === 'panel-' + name);
@@ -2205,14 +2242,15 @@ def render_ftr_studio_html(
   <style>{_STUDIO_CSS}</style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <button type="button" class="immersive-exit-pill" onclick="exitSpecialMode()">Exit Immersive (Esc)</button>
 
   <div class="app-shell">
     <nav class="icon-rail" aria-label="FTR Studio Navigation">
       <div class="rail-brand" title="{title_esc} v{_html.escape(version)}">
-        <img src="/assets/logo.png" alt="Roshi FTR">
+        <img src="/assets/logo.png" alt="">
       </div>
-      <button type="button" class="rail-btn active" data-view="studio" onclick="switchWorkspace('studio')" title="FTR Player &amp; Transcript Studio">
+      <button type="button" class="rail-btn active" data-view="studio" aria-current="page" onclick="switchWorkspace('studio')" title="FTR Player &amp; Transcript Studio">
         <span class="ico">▶</span><span>Player</span>
       </button>
       <button type="button" class="rail-btn" data-view="converter" onclick="switchWorkspace('converter')" title="Native FTR Converter &amp; Splitter">
@@ -2272,7 +2310,7 @@ def render_ftr_studio_html(
           <div id="resizer-left" class="pane-resizer" role="separator" aria-orientation="vertical" aria-label="Resize Vault panel" tabindex="0"></div>
 
           <!-- Center Stage -->
-          <main class="studio-pane">
+          <main id="main-content" class="studio-pane" tabindex="-1">
             <div class="player-deck">
               <div class="clocks-row">
                 <div class="clock-group">
