@@ -110,12 +110,31 @@ python bootstrap_mcp.py --cli app open
 
 ---
 
+## Accessibility & Internationalization (WAI-ARIA 1.2 + 10 Locales)
+
+Both the GitHub Pages documentation site ([`site/app.js`](site/app.js)) and the local FTR Studio & Intranet sign-in experience ([`ftr_mcp/dashboard_studio.py`](ftr_mcp/dashboard_studio.py), [`ftr_mcp/lan_share.py`](ftr_mcp/lan_share.py)) support standards-based accessibility and browser locale detection:
+
+- **WAI-ARIA 1.2 & Keyboard Ergonomics:** Semantic landmarks, skip-to-content navigation, accessible labels/live regions, and keyboard focus management across the Studio and docs pages.
+- **10 Languages with RTL Support (`Intl.Locale`):** Automatic detection and switcher support for `en`, `es`, `fr`, `de`, `pt`, `ar` (RTL `dir="rtl"`), `zh`, `ja`, `hi`, and `vi`.
+
+---
+
+## The Wizard Nexus & Roshi Ecosystem
+
+**Roshi's FTR MCP** is built by **RIAEvangelist (Roshi)** as part of **The Wizard Nexus (TWiN)** local-first AI & litigation integrity ecosystem:
+
+- **The Wizard Nexus:** [https://thewizardnexus.com/](https://thewizardnexus.com/) · **Technology & Architecture:** [https://thewizardnexus.com/technology.html](https://thewizardnexus.com/technology.html)
+- **Roshi MCP Environment & Storefront (`standalone-roshi-ftr-mcp` & Commercial SKUs):** [https://roshi.thewizardnexus.com/](https://roshi.thewizardnexus.com/)
+- **Companion TWiN Platforms:** **Redress** ([https://redress.thewizardnexus.com/](https://redress.thewizardnexus.com/)) · **Sentinel** ([https://sentinel.thewizardnexus.com/](https://sentinel.thewizardnexus.com/)) · **PreCrisis** ([https://precrisis.ai/](https://precrisis.ai/))
+
+---
+
 ## Documentation &amp; Licensing
 
 Full guides, player walkthroughs, tool schemas, and privacy documentation live on the project docs site:
 **[https://riaevangelist.github.io/roshi-ftr-mcp/](https://riaevangelist.github.io/roshi-ftr-mcp/)**
 
 - **Open Source License:** MIT License ([LICENSE](LICENSE))
-- **Commercial Licensing &amp; Standalone SKUs (`standalone-roshi-ftr-mcp` / optional `bundle-csr-ftr-transcription`):** See [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md)
+- **Commercial Licensing &amp; Standalone SKUs (`standalone-roshi-ftr-mcp` / optional `bundle-csr-ftr-transcription`):** See [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md) and [https://roshi.thewizardnexus.com/](https://roshi.thewizardnexus.com/)
 
 MIT License © 2026 RIAEvangelist (Roshi).
